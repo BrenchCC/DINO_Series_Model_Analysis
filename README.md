@@ -58,7 +58,7 @@ DINOv3：SSL集大成者
       - Position Embedding使用了2D-RoPE，同时增加了扰动：
 We also employ a custom variant of RoPE: our base implementation assigns coordinates in a normalized [−1,1] box to each patch, then applies a bias in the multi-head attention operation depending on the relative position of two patches. In order to improve the robustness of the model to resolutions, scales and aspect ratios, we employ RoPE-box jittering. The coordinate box [−1, 1] is randomly scaled to [−s, s], where s ∈ [0.5, 2]. Together, these changes enable DINOv3 to better learn detailed and robust visual features, improving its performance and scalability. 
         - 关于2D-RoPE：
-[text](dino.md) ![text](images/9.png) ![text](images/10.png) ![text](images/11.png)
+          ![text](images/9.png) ![text](images/10.png) ![text](images/11.png)
     - 预训练策略
       - 在完成linear warm-up后，采用constant lr, weight-decay, teacher ema momentum
       - Gram-anchoring: 延长训练时间会带来patch-level representation的不一致性，引入gram anchoring objective来解决这个问题
