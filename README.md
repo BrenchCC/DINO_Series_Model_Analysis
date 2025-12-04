@@ -41,7 +41,7 @@ DINOv2：通用视觉表征的强化
       - Teacher & student均输入两张global  crops，不再使用local crops进行loss计算和参数更新
     - 显式增加register token，"to avoid high-norm tokens appearing during inference primarily in low-informative background areas of images"，这里的热力图是通过计算每一个patch token的l2-norm来得出的值。outlier出现现象：大尺寸模型，1/3训练之后，在layer15后展现出差异性。outlier出现的假设：“large, sufficiently trained models learn to recognize redundant tokens, and to use them as places to store, process and retrieve global information. ”
       
-[text](dino.md) ![text](images/5.png) ![text](images/6.png) ![text](images/7.png)
+ ![text](images/5.png) ![text](images/6.png) ![text](images/7.png)
     - 一个值得关注的细节：为什么DINOV2把[CLS] token放在image token末尾，而非常规ViT将其放在开头呢？
     一个合理的解释：如果放在开头，在训练初期 [CLS]对attention的分布影响过大，从而干扰了patch-to-patch的自对齐和表示学习，而patch-level loss实际是DINOV2提出的关键点之一，其对语义分布，下游dense task的表征能力至关重要。DINOv2 把 CLS 放在序列最后，是为了减少 CLS 对训练初期注意力分布的干扰，让 patch tokens 能更稳定地学习空间结构与语义一致性。CLS 在结尾能更自然地充当信息汇聚，而不会主导 attention。
     - 对齐图文模态 ，提出dino.txt 作为CLIP的替代方案，展现出在图文匹配，语义分割上的优秀能力
